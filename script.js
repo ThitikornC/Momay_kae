@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', async function() {
   };
 
   // API base URL (declare early so functions can use it immediately)
-  const API_BASE = 'https://momatdeerbn-production.up.railway.app';
+  const API_BASE = 'https://momaysandbn-production.up.railway.app';
 
   // ================= Room Management =================
   // Only House has real data; others are empty placeholders
