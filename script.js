@@ -790,7 +790,7 @@ document.addEventListener('DOMContentLoaded', async function() {
       cache._powerFetching = true;
 
       // Fetch latest in background (stale-while-revalidate)
-      fetch(`${API_BASE}/daily-energy/pm_dear?date=` + localDate)
+      fetch(`${API_BASE}/daily-energy/pm_sand?date=` + localDate)
         .then(res => res.json())
         .then(json => {
           const data = json.data || [];
@@ -1005,7 +1005,7 @@ async function fetchDailyData(date){
             let combined = [];
             for (const dstr of fetchDates) {
               try {
-                const r = await fetch(`${API_BASE}/daily-energy/pm_dear?date=${dstr}`);
+                const r = await fetch(`${API_BASE}/daily-energy/pm_sand?date=${dstr}`);
                 const j = await r.json();
                 combined = combined.concat(j.data ?? []);
               } catch(e) { /* ignore per-day failure */ }
@@ -1036,7 +1036,7 @@ async function fetchDailyData(date){
     let combined = [];
     for (const dstr of fetchDates) {
       try {
-        const res = await fetch(`${API_BASE}/daily-energy/pm_dear?date=${dstr}`);
+        const res = await fetch(`${API_BASE}/daily-energy/pm_sand?date=${dstr}`);
         const json = await res.json();
         combined = combined.concat(json.data ?? []);
       } catch (e) {
@@ -2913,7 +2913,7 @@ if ('Notification' in window && Notification.permission === 'default') {
     if (!res.ok) throw new Error("Network response was not ok");
     const json = await res.json();
 
-    const energyRes = await fetch(`${API_BASE}/daily-energy/pm_dear?date=${apiDate}`);
+    const energyRes = await fetch(`${API_BASE}/daily-energy/pm_sand?date=${apiDate}`);
     const energyJson = await energyRes.json();
     const energyData = energyJson.data || [];
 
